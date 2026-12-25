@@ -71,4 +71,29 @@ print(df['Rating Category'].value_counts(normalize=True) * 100)
 print("\nFinal Dataset Shape:")
 print(df.shape)
 
+plt.figure(figsize=(10, 6))
+
+sns.countplot(
+    data=df,
+    x='Rating Category',
+    order=[
+        'Not Rated',
+        'Poor',
+        'Average',
+        'Good',
+        'Very Good',
+        'Excellent'
+    ],
+    hue='Rating Category',
+    palette='viridis',
+    legend=False
+)
+
+plt.title('Distribution of Restaurant Rating Categories')
+plt.xlabel('Rating Category')
+plt.ylabel('Number of Restaurants')
+plt.xticks(rotation=30)
+plt.tight_layout()
+plt.show()
+
 print("\nData Exploration and Preprocessing Completed!")
