@@ -41,3 +41,34 @@ plt.title('Distribution of Aggregate Rating')
 plt.xlabel('Aggregate Rating')
 plt.ylabel('Number of Restaurants')
 plt.show()
+
+def categorize_rating(rating):
+
+    if rating == 0:
+        return 'Not Rated'
+    elif rating < 2:
+        return 'Poor'
+    elif rating < 3:
+        return 'Average'
+    elif rating < 4:
+        return 'Good'
+    elif rating < 4.5:
+        return 'Very Good'
+    else:
+        return 'Excellent'
+
+
+df['Rating Category'] = df['Aggregate rating'].apply(
+    categorize_rating
+)
+
+print("\nRating Category Counts:")
+print(df['Rating Category'].value_counts())
+
+print("\nRating Category Percentages:")
+print(df['Rating Category'].value_counts(normalize=True) * 100)
+
+print("\nFinal Dataset Shape:")
+print(df.shape)
+
+print("\nData Exploration and Preprocessing Completed!")
